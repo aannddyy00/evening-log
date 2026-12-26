@@ -60,7 +60,6 @@ footer{padding:28px 0 calc(env(safe-area-inset-bottom) + 32px)}
 <p id="sub"></p></div>
 <svg id="sky" viewBox="0 0 400 132" aria-hidden="true"></svg>
 <svg id="hills" viewBox="0 0 400 74" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34Q70 4 150 30T300 22T400 30V74H0Z" fill="#8a3a62"/><path d="M0 50Q90 22 190 46T400 38V74H0Z" fill="#5c2350"/><path d="M0 62Q110 44 220 62T400 56V74H0Z" style="fill:var(--bg)"/></svg></header>
-<div class="note" id="install" hidden><p class="w"><b>Before your first entry:</b> tap Share, then Add to Home Screen, and always open it from that icon. Entries made here in the browser don't carry over to the icon, and Safari can erase them.</p></div>
 <div class="note" id="nosave" hidden role="alert"><p class="w"><b>This copy can't save entries.</b> It's only a preview, or this phone's storage is off or full.</p></div>
 <main class="w">
 <div id="day"></div>
@@ -148,6 +147,5 @@ const roll=()=>{const n=now();if(n!==today){const was=cur===today;today=n;if(was
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)roll()});addEventListener('pageshow',roll);
 addEventListener('storage',e=>{if(e.key===KEY){db=load();draw()}});
 db=load();save();draw();
-const ios=/iPhone|iPad/.test(navigator.userAgent);$('install').hidden=!(ios&&!navigator.standalone&&location.protocol.startsWith('http'));
 navigator.storage?.persist?.().catch(()=>{});
 }</script></body></html>
