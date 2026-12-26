@@ -24,6 +24,7 @@ header svg{display:block;width:100%}#sky{height:132px;max-width:460px;margin:2px
 .tabs button{border-radius:22px;font-weight:600}.tabs [aria-pressed=true]{background:#fff;color:#35173a}
 .nav{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;margin-top:12px}
 .nav h1{font-size:30px;line-height:1.15}.nav button{font-size:30px;line-height:1;height:48px}.nav button:disabled{opacity:.3}
+#who{font:600 20px/1.2 var(--serif);text-align:center;padding:2px 0 12px;overflow-wrap:anywhere}#name{font-size:16px;width:100%;height:50px;border:0;border-radius:25px;background:var(--card);color:inherit;padding:0 18px;margin-top:8px}
 #sub{color:#fbdde6;font-size:15px;text-align:center}
 .note{background:var(--key);padding:14px 0;font-size:16px}
 .row{background:var(--card);border-radius:24px;padding:18px 18px 12px;margin-top:12px;box-shadow:0 2px 10px light-dark(#8c3b5c14,#0000)}.row:has(.two){padding-bottom:18px}
@@ -55,7 +56,7 @@ footer{padding:28px 0 calc(env(safe-area-inset-bottom) + 32px)}
 #paper h2{padding:0;font-size:15px}#paper table{border-collapse:collapse;width:100%;margin:6px 0}#paper td,#paper th{border:1px solid #888;text-align:center;font-size:9px;height:17px;padding:1px}#paper th.name{text-align:left;width:250px;font-weight:400}#paper .hi{font-weight:700;background:#ddd;-webkit-print-color-adjust:exact;print-color-adjust:exact}#paper p{margin:2px 0;overflow-wrap:anywhere}}
 </style></head><body>
 <header><div class="w">
-<div class="tabs"><button id="tDay" aria-pressed="true">Day</button><button id="tMonth" aria-pressed="false">Month</button></div>
+<p id="who" hidden></p><div class="tabs"><button id="tDay" aria-pressed="true">Day</button><button id="tMonth" aria-pressed="false">Month</button></div>
 <div class="nav"><button id="prev" aria-label="Earlier">‹</button><h1 id="title" aria-live="polite"></h1><button id="next" aria-label="Later">›</button></div>
 <p id="sub"></p></div>
 <svg id="sky" viewBox="0 0 400 132" aria-hidden="true"></svg>
@@ -68,6 +69,7 @@ footer{padding:28px 0 calc(env(safe-area-inset-bottom) + 32px)}
 <div class="scroll" id="sc"><table id="grid"></table></div>
 <p class="sm" style="margin-top:8px">Tap any square to open that day. A dot means there's a note.</p>
 <h2>Notes this month</h2><div id="notes"></div>
+<h2><label for="name">Name on the log</label></h2><input id="name" type="text" maxlength="24" autocomplete="off" placeholder="First name">
 <h2>Share and back up</h2>
 <p class="sm">Entries are kept only on this phone. Save a backup now and then, to Files or an email to yourself.</p>
 <div class="acts"><button class="main" id="print">Print this month and last</button><button id="csv">Share as a spreadsheet</button><button id="backup">Save a backup</button><button id="restore">Restore from a backup</button></div>
@@ -141,11 +143,15 @@ $('backup').onclick=()=>give('evening-log-backup-'+iso(new Date())+'.json',JSON.
 $('csv').onclick=()=>{const c=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'},C=clean(db);give('evening-log.csv','\ufeff'+[['Date','Bleeding',...Q.flatMap(x=>[x[2],x[2]+' note'])],...Object.keys(C).sort().map(k=>[k,{S:'Spotting',M:'Menses'}[C[k].m]||'',...Q.flatMap(([q])=>[C[k].r[q]||'',C[k].n[q]||''])])].map(r=>r.map(c).join(',')).join('\r\n'),'text/csv')};
 $('restore').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(j?.v!==1||!j.days)throw 0;const N=clean(j.days),mine=clean(db);let a=0;for(const k in N)if(!mine[k]){mine[k]=N[k];a++}db=mine;const ok=save();draw();say(ok?`Added ${a} day${a===1?'':'s'}. Days already on this phone were left alone.`:'Could not save the restored days.')}catch(x){say("That file isn't an Evening Log backup.")}};
-function paper(){$('paper').innerHTML=[mshift(mon,-1),mon].map(m=>{const D=days(m);return`<section><h2>Daily Record of Severity of Problems: ${fmt(m+'-01',{month:'long',year:'numeric'})}</h2><p>1 not at all, 2 minimal, 3 mild, 4 moderate, 5 severe, 6 extreme. S spotting, M menses. Shaded: 4 or higher.</p><table><tr><th class="name">Day</th>${D.map(k=>`<th>${+k.slice(8)}</th>`).join('')}</tr><tr><th class="name">Bleeding</th>${D.map(k=>`<td>${get(k).m}</td>`).join('')}</tr>${Q.map(([q,t])=>`<tr><th class="name">${t}</th>${D.map(k=>{const v=get(k).r[q];return`<td class="${v>3?'hi':''}">${v||''}</td>`}).join('')}</tr>`).join('')}</table><p><b>Average of the 11 symptoms by day</b>${D.some(k=>get(k).m)?" (marks underneath: bleeding days)":""}</p><svg class="plot" viewBox="0 0 960 150">${plot(m,"avg",960,150)}</svg>${D.flatMap(k=>Q.filter(([q])=>get(k).n[q]).map(([q,,s])=>`<p><b>${fmt(k,{month:'short',day:'numeric'})}, ${s}${get(k).r[q]?' ('+get(k).r[q]+')':''}:</b> ${esc(get(k).n[q])}</p>`)).join('')}<p>© 1997 Jean Endicott, Ph.D. and Wilma Harrison, M.D.</p></section>`}).join('')}
+function paper(){$('paper').innerHTML=[mshift(mon,-1),mon].map(m=>{const D=days(m);return`<section><h2>Daily Record of Severity of Problems: ${fmt(m+'-01',{month:'long',year:'numeric'})}</h2><p>1 not at all, 2 minimal, 3 mild, 4 moderate, 5 severe, 6 extreme. S spotting, M menses. Shaded: 4 or higher.</p><table><tr><th class="name">Day</th>${D.map(k=>`<th>${+k.slice(8)}</th>`).join('')}</tr><tr><th class="name">Bleeding</th>${D.map(k=>`<td>${get(k).m}</td>`).join('')}</tr>${Q.map(([q,t])=>`<tr><th class="name">${t}</th>${D.map(k=>{const v=get(k).r[q];return`<td class="${v>3?'hi':''}">${v||''}</td>`}).join('')}</tr>`).join('')}</table><p><b>Average of the 11 symptoms by day</b>${D.some(k=>get(k).m)?" (marks underneath: bleeding days)":""}</p><svg class="plot" viewBox="0 0 960 150">${plot(m,"avg",960,150)}</svg>${D.flatMap(k=>Q.filter(([q])=>get(k).n[q]).map(([q,,s])=>`<p><b>${fmt(k,{month:'short',day:'numeric'})}, ${s}${get(k).r[q]?' ('+get(k).r[q]+')':''}:</b> ${esc(get(k).n[q])}</p>`)).join('')}<p>${name?"Name: "+esc(name)+". ":""}© 1997 Jean Endicott, Ph.D. and Wilma Harrison, M.D.</p></section>`}).join('')}
 $('print').onclick=()=>{paper();try{print()}catch(e){say('Printing is not available here. Use the spreadsheet instead.')}};addEventListener('beforeprint',paper);
 const roll=()=>{const n=now();if(n!==today){const was=cur===today;today=n;if(was)cur=n;open.clear();draw()}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)roll()});addEventListener('pageshow',roll);
 addEventListener('storage',e=>{if(e.key===KEY){db=load();draw()}});
+const NK='evening-log-name',tidy=s=>String(s).replace(/[^\p{L}\p{M}\s'’.-]/gu,'').trim().slice(0,24);
+let name='';const showName=()=>{const t=name?name+'’s Log':'Evening Log';document.title=t;document.querySelector('meta[name=apple-mobile-web-app-title]').content=t;$('who').textContent=t;$('who').hidden=!name};
+try{const s=localStorage.getItem(NK);name=tidy(s??decodeURIComponent(location.hash.slice(1)));if(s===null&&name)localStorage.setItem(NK,name)}catch(e){}
+$('name').value=name;showName();$('name').oninput=e=>{name=tidy(e.target.value);try{localStorage.setItem(NK,name)}catch(x){}showName()};
 db=load();save();draw();
 navigator.storage?.persist?.().catch(()=>{});
 }</script></body></html>
