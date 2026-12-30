@@ -20,8 +20,8 @@ h1,h2,p{margin:0}h1,h2{font-family:var(--serif);font-weight:600}[hidden]{display
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 header{background:linear-gradient(var(--bg),var(--bg)) bottom/100% 5px no-repeat,linear-gradient(#2f163c 0,#4d2252 48%,#a04a6b 80%,#ee9c8c) no-repeat var(--bg);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 0 0;overflow:hidden}
 header svg{display:block;width:100%}#sky{height:132px;max-width:460px;margin:2px auto -34px}#sky circle{transition:opacity .5s,r .5s}#hills{height:74px;margin-bottom:-3px}.flat #sky{display:none}.flat #hills{margin-top:-6px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;background:#ffffff1f;border-radius:24px;padding:3px}
-.tabs button{border-radius:22px;font-weight:600}.tabs [aria-pressed=true]{background:#fff;color:#35173a}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1.45fr;background:#ffffff1f;border-radius:24px;padding:3px}
+.tabs button{font-size:16px;border-radius:22px;font-weight:600}.tabs [aria-pressed=true]{background:#fff;color:#35173a}
 .nav{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;margin-top:12px}
 .nav h1{font-size:30px;line-height:1.15}.nav button{font-size:30px;line-height:1;height:48px}.nav button:disabled{opacity:.3}
 #who{font:600 20px/1.2 var(--serif);text-align:center;padding:2px 0 12px;overflow-wrap:anywhere}#name{font-size:16px;width:100%;height:50px;border:0;border-radius:25px;background:var(--card);color:inherit;padding:0 18px;margin-top:8px}
@@ -34,6 +34,7 @@ header svg{display:block;width:100%}#sky{height:132px;max-width:460px;margin:2px
 .keys button,.two button{background:var(--key);border-radius:24px;height:48px;font-weight:600;font-size:18px;transition:transform .15s,background .2s}.keys button{min-height:0;height:auto;aspect-ratio:1;border-radius:50%}.keys button:active{transform:scale(.9)}
 .two [aria-pressed=true]{background:var(--act);color:var(--onact)}.keys [aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--act)!important}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.two button{font-size:17px}
+.sup{display:flex;justify-content:space-between;gap:12px;align-items:center}.sup div{overflow-wrap:anywhere}.sup .link{padding:0 4px}.fld{display:block;margin-top:12px;font-weight:500}.fld input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:48px;margin-top:4px;border:0;border-radius:24px;background:var(--key);color:inherit;font-family:inherit;font-size:17px;padding:0 18px;text-align:left}.fld input::-webkit-date-and-time-value{text-align:left}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}.pair input{padding:0 12px;font-size:16px}.err{color:var(--act);font-weight:600;margin-top:10px}.hd .nav{grid-template-columns:1fr}.hd .nav button{display:none}
 .bed{display:flex;gap:8px;margin-top:10px}.bed input{-webkit-appearance:none;appearance:none;flex:1;font:600 18px/1.2 inherit;font-family:inherit;color:inherit;background:var(--key);border:0;border-radius:24px;height:48px;padding:0 18px;text-align:left}.bed input::-webkit-date-and-time-value{text-align:left}.bed button{background:var(--key);border-radius:24px;height:48px;padding:0 20px;font-weight:600;font-size:17px}#grid td.t{font-size:11px;letter-spacing:-.3px}#paper td.t{font-size:7px}
 .add{font-size:16px;margin-top:4px;text-align:left}
 textarea{width:100%;margin:12px 0 6px;border:1px solid var(--soft);border-radius:16px;background:var(--card);padding:10px 12px;min-height:76px;resize:vertical;display:block}
@@ -58,7 +59,7 @@ footer{padding:28px 0 calc(env(safe-area-inset-bottom) + 32px)}
 #paper h2{padding:0;font-size:15px}#paper table{border-collapse:collapse;width:100%;margin:6px 0}#paper td,#paper th{border:1px solid #888;text-align:center;font-size:9px;height:17px;padding:1px}#paper th.name{text-align:left;width:250px;font-weight:400}#paper .hi{font-weight:700;background:#ddd;-webkit-print-color-adjust:exact;print-color-adjust:exact}#paper p{margin:2px 0;overflow-wrap:anywhere}}
 </style></head><body>
 <header><div class="w">
-<p id="who" hidden></p><div class="tabs"><button id="tDay" aria-pressed="true">Day</button><button id="tMonth" aria-pressed="false">Month</button></div>
+<p id="who" hidden></p><div class="tabs"><button id="tDay" aria-pressed="true">Day</button><button id="tMonth" aria-pressed="false">Month</button><button id="tSup" aria-pressed="false">Supplements</button></div>
 <div class="nav"><button id="prev" aria-label="Earlier">‹</button><h1 id="title" aria-live="polite"></h1><button id="next" aria-label="Later">›</button></div>
 <p id="cyc"></p><p id="sub"></p></div>
 <svg id="sky" viewBox="0 0 400 132" aria-hidden="true"></svg>
@@ -66,6 +67,7 @@ footer{padding:28px 0 calc(env(safe-area-inset-bottom) + 32px)}
 <div class="note" id="nosave" hidden role="alert"><p class="w"><b>This copy can't save entries.</b> It's only a preview, or this phone's storage is off or full.</p></div>
 <main class="w">
 <div id="day"></div>
+<div id="sup" hidden></div>
 <div id="month" hidden>
 <div class="card"><h2 id="th">Trend</h2><select id="pick" aria-labelledby="th"></select><p id="read" role="status"></p><svg class="plot" id="plot" role="img" aria-label="Line of daily ratings this month; the same numbers are in the chart below"></svg></div>
 <div class="scroll" id="sc"><table id="grid"></table></div>
@@ -102,12 +104,12 @@ const gap=(a,b)=>Math.round((dt(b)-dt(a))/864e5);
 // A cycle starts on a menses day with no other menses day in the 10 days before it, so one unmarked day mid-period doesn't restart the count.
 const starts=()=>Object.keys(db).filter(k=>db[k].m==='M').sort().filter((k,i,a)=>!i||gap(a[i-1],k)>10);
 const cycle=(k,st=starts())=>{const s=st.filter(x=>x<=k).pop();return s&&k<=today?gap(s,k)+1:null};
-function sub(){const cd=view==='day'?cycle(cur):null;$('cyc').hidden=view!=='day';$('cyc').className=cd?'':'none';$('cyc').textContent=cd?'Cycle day '+cd:'Mark menses to start the cycle count';if(view==='day')sky();const c=Object.keys(get(cur).r).length;$('sub').textContent=view==='day'?(c===14?'All 14 rated. Good night.':c+' of 14 rated')+(cur===today&&iso(new Date())!==today?' · after midnight, still on last night':''):days(mon).filter(k=>Object.keys(get(k).r).length).length+' days rated'}
+function sub(){const cd=view==='day'?cycle(cur):null;$('cyc').hidden=view!=='day';$('cyc').className=cd?'':'none';if(view==='sup'){const n=sups.filter(x=>!ended(x)).length;$('sub').textContent=n?n+' taking now':'';return}$('cyc').textContent=cd?'Cycle day '+cd:'Mark menses to start the cycle count';if(view==='day')sky();const c=Object.keys(get(cur).r).length;$('sub').textContent=view==='day'?(c===14?'All 14 rated. Good night.':c+' of 14 rated')+(cur===today&&iso(new Date())!==today?' · after midnight, still on last night':''):days(mon).filter(k=>Object.keys(get(k).r).length).length+' days rated'}
 const STARS=[[34,40],[72,18],[62,66],[108,44],[136,14],[146,72],[122,96],[262,16],[256,74],[294,46],[322,14],[336,70],[366,36],[284,98]];
 function moon(k){const f=(((Date.UTC(...k.split('-').map((v,i)=>i===1?v-1:+v),12)-Date.UTC(2000,0,6,18,14))/864e5/29.530588)%1+1)%1,R=27,w=Math.cos(2*Math.PI*f)*R,a=f<.5;
 return `<circle cx="200" cy="52" r="${R}" fill="#6a3a68"/><path d="M200 ${52-R}A${R} ${R} 0 0 ${a?1:0} 200 ${52+R}A${Math.abs(w).toFixed(2)} ${R} 0 0 ${(w>0)===a?0:1} 200 ${52-R}Z" fill="#ffe9d6"/>`}
 function sky(){const e=get(cur);$('sky').innerHTML=moon(cur)+STARS.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="1.8" fill="#fff" opacity=".45"/><path class="st" d="M0-8Q1.2-1.2 8 0Q1.2 1.2 0 8Q-1.2 1.2-8 0Q-1.2-1.2 0-8Z" transform="translate(${x} ${y})" fill="#ffe9d6" opacity="${e.r[Q[i][0]]?1:0}"/>`).join('')}
-function head(){document.querySelector('header').classList.toggle('flat',view!=='day');const d=view==='day';$('tDay').setAttribute('aria-pressed',d);$('tMonth').setAttribute('aria-pressed',!d);$('day').hidden=!d;$('month').hidden=d;
+function head(){document.querySelector('header').classList.toggle('flat',view!=='day');const d=view==='day',u=view==='sup';$('tDay').setAttribute('aria-pressed',d);$('tMonth').setAttribute('aria-pressed',view==='month');$('tSup').setAttribute('aria-pressed',u);$('day').hidden=!d;$('month').hidden=view!=='month';$('sup').hidden=!u;document.querySelector('header').classList.toggle('hd',u);if(u){$('title').textContent='Supplements';sub();return}
 $('title').textContent=d?fmt(cur,{weekday:'long',month:'short',day:'numeric'}):fmt(mon+'-01',{month:'long',year:'numeric'});$('next').disabled=d?cur>=today:mon>=today.slice(0,7);sub()}
 const clock=(b,s)=>{if(!b)return'';const[h,m]=b.split(':');return(+h%12||12)+':'+m+(s===1?(+h<12?'a':'p'):s?(+h<12?' AM':' PM'):'')};
 const bedBtn=()=>{const b=$('bedb'),v=get(cur).b;b.textContent=v?'Clear':'Now';b.hidden=!v&&cur!==today};
@@ -133,9 +135,30 @@ $('grid').innerHTML=`<thead><tr><th class="name">Day</th>${D.map(k=>`<th><button
 const L=D.flatMap(k=>Q.filter(([q])=>get(k).n[q]).map(([q,,s])=>`<button data-d="${k}" data-to="${q}"><b>${fmt(k,{month:'short',day:'numeric'})} · ${s}${get(k).r[q]?' · '+get(k).r[q]:''}</b><br>${esc(get(k).n[q])}</button>`));
 $('notes').innerHTML=L.join('')||'<p class="sm" style="padding-top:8px">No notes yet.</p>';
 if(mon===today.slice(0,7))$('sc').scrollLeft=Math.max(0,(+today.slice(8)-6)*32)}
-function draw(){head();view==='day'?drawDay():drawMonth()}
+// Supplements live under their own key, so the daily ratings are never rewritten by this screen.
+const SK='evening-log-supplements';let sups=[],draft=null,err='';
+const okD=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&iso(dt(x))===x?x:'';
+const cleanS=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.name==='string'&&x.name.trim()).map(x=>({id:String(x.id||Math.random()).slice(0,40),name:x.name.trim().slice(0,80),amt:typeof x.amt==='string'?x.amt.trim().slice(0,80):'',from:okD(x.from),to:okD(x.to)}));
+const loadS=()=>{try{return cleanS(JSON.parse(localStorage.getItem(SK)||'[]'))}catch(e){return[]}};
+function saveS(){try{const s=JSON.stringify(sups);localStorage.setItem(SK,s);if(localStorage.getItem(SK)!==s)throw 0;return true}catch(e){$('nosave').hidden=false;return false}}
+const ended=x=>x.to&&x.to<=today,dd=k=>fmt(k,{month:'short',day:'numeric',year:'numeric'});
+const span=x=>x.from&&x.to?dd(x.from)+' to '+dd(x.to):x.to?'Stopped '+dd(x.to):x.from?'Since '+dd(x.from):'';
+const sform=()=>`<div class="row"><b>${draft.id?'Edit supplement':'Add a supplement'}</b><label class="fld">Name<input id="sn" type="text" maxlength="80" autocomplete="off" value="${esc(draft.name)}"></label><label class="fld">Amount and how often<input id="sa" type="text" maxlength="80" autocomplete="off" placeholder="As on the label" value="${esc(draft.amt)}"></label><div class="pair"><label class="fld">Started<input id="sf" type="date" max="${today}" value="${draft.from}"></label><label class="fld">Stopped<input id="st" type="date" max="${today}" value="${draft.to}"></label></div><p class="sm" style="margin-top:8px">Dates are optional. Leave Stopped blank if still taking it.</p>${err?`<p class="err" role="alert">${err}</p>`:''}<div class="two" style="margin-top:14px"><button data-s="cancel">Cancel</button><button data-s="save" aria-pressed="true">Save</button></div>${draft.id?`<button class="link" data-s="del" style="margin-top:8px">${draft.del?'Tap again to delete for good':'Delete'}</button>`:''}</div>`;
+const srow=x=>draft?.id===x.id?sform():`<div class="row sup" style="padding-bottom:18px"><div><b style="font-weight:600">${esc(x.name)}</b>${x.amt?`<br>${esc(x.amt)}`:''}${span(x)?`<br><span class="sm">${span(x)}</span>`:''}</div><button class="link" data-s="edit" data-id="${esc(x.id)}" aria-label="Edit ${esc(x.name)}">Edit</button></div>`;
+function drawSup(){const a=sups.filter(x=>!ended(x)),z=sups.filter(ended);$('sup').innerHTML=(a.map(srow).join('')||(draft?'':'<div class="row" style="padding-bottom:18px">Nothing listed yet.</div>'))+(draft&&!draft.id?sform():draft?'':'<div class="acts"><button class="main" data-s="add">Add a supplement</button></div>')+(z.length?'<h2>Stopped</h2>'+z.map(srow).join(''):'')}
+$('sup').oninput=e=>{const f={sn:'name',sa:'amt',sf:'from',st:'to'}[e.target.id];if(f)draft[f]=e.target.value};
+$('sup').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=b.dataset.s;
+if(s==='add')draft={id:'',name:'',amt:'',from:'',to:''};
+if(s==='edit')draft={...sups.find(x=>x.id===b.dataset.id)};
+if(s==='cancel')draft=null;
+err='';
+if(s==='save'){if(!draft.name.trim())err='Add a name first.';else if(draft.from&&draft.to&&draft.to<draft.from)err='The stop date is before the start date.';else{const n=cleanS([{...draft,id:draft.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6)}])[0],i=sups.findIndex(x=>x.id===n.id);i<0?sups.push(n):sups[i]=n;saveS();draft=null}}
+if(s==='del'){if(draft.del){sups=sups.filter(x=>x.id!==draft.id);saveS();draft=null}else draft.del=true}
+drawSup();sub();if(s==='add')$('sn').focus()};
+sups=loadS();
+function draw(){head();view==='day'?drawDay():view==='sup'?drawSup():drawMonth()}
 function go(k){if(k>today)return;cur=k;view='day';open.clear();draw();scrollTo(0,0)}
-$('tDay').onclick=()=>{view='day';draw();scrollTo(0,0)};$('tMonth').onclick=()=>{view='month';mon=cur.slice(0,7);$('msg').textContent='';sel=null;draw();scrollTo(0,0)};
+$('tDay').onclick=()=>{view='day';draw();scrollTo(0,0)};$('tSup').onclick=()=>{view='sup';draw();scrollTo(0,0)};$('tMonth').onclick=()=>{view='month';mon=cur.slice(0,7);$('msg').textContent='';sel=null;draw();scrollTo(0,0)};
 const step=n=>{if(view==='day')go(shift(cur,n));else{mon=mshift(mon,n);draw()}};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('day').onclick=e=>{const b=e.target.closest('button');if(!b)return;
 if(b.id==='bedb'){const d=ed(cur),n=new Date();d.b=d.b?'':p2(n.getHours())+':'+p2(n.getMinutes());$('bed').value=d.b;bedBtn();save();return}
@@ -148,15 +171,15 @@ $('month').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;go(b.da
 const say=t=>$('msg').textContent=t;
 async function give(name,text,type){const f=new File([text],name,{type});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return say('')}catch(e){if(e.name==='AbortError')return say('')}}
 const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);say('Saved to downloads: '+name)}
-$('backup').onclick=()=>give('evening-log-backup-'+iso(new Date())+'.json',JSON.stringify({v:1,days:clean(db)}),'application/json');
-$('csv').onclick=()=>{const c=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'},C=clean(db);give('evening-log.csv','\ufeff'+[['Date','Bleeding','Bedtime',...Q.flatMap(x=>[x[2],x[2]+' note'])],...Object.keys(C).sort().map(k=>[k,{S:'Spotting',M:'Menses'}[C[k].m]||'',clock(C[k].b,2),...Q.flatMap(([q])=>[C[k].r[q]||'',C[k].n[q]||''])])].map(r=>r.map(c).join(',')).join('\r\n'),'text/csv')};
+$('backup').onclick=()=>give('evening-log-backup-'+iso(new Date())+'.json',JSON.stringify({v:1,days:clean(db),supplements:sups}),'application/json');
+$('csv').onclick=()=>{const c=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'},C=clean(db);give('evening-log.csv','\ufeff'+[['Date','Bleeding','Bedtime',...Q.flatMap(x=>[x[2],x[2]+' note'])],...Object.keys(C).sort().map(k=>[k,{S:'Spotting',M:'Menses'}[C[k].m]||'',clock(C[k].b,2),...Q.flatMap(([q])=>[C[k].r[q]||'',C[k].n[q]||''])]),...(sups.length?[[],['Supplement','Amount','Started','Stopped'],...sups.map(x=>[x.name,x.amt,x.from,x.to])]:[])].map(r=>r.map(c).join(',')).join('\r\n'),'text/csv')};
 $('restore').onclick=()=>$('file').click();
-$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(j?.v!==1||!j.days)throw 0;const N=clean(j.days),mine=clean(db);let a=0;for(const k in N)if(!mine[k]){mine[k]=N[k];a++}db=mine;const ok=save();draw();say(ok?`Added ${a} day${a===1?'':'s'}. Days already on this phone were left alone.`:'Could not save the restored days.')}catch(x){say("That file isn't an Evening Log backup.")}};
-function paper(){$('paper').innerHTML=[mshift(mon,-1),mon].map(m=>{const D=days(m);return`<section><h2>Daily Record of Severity of Problems: ${fmt(m+'-01',{month:'long',year:'numeric'})}</h2><p>1 not at all, 2 minimal, 3 mild, 4 moderate, 5 severe, 6 extreme. S spotting, M menses. Shaded: 4 or higher.</p><table><tr><th class="name">Day</th>${D.map(k=>`<th>${+k.slice(8)}</th>`).join('')}</tr><tr><th class="name">Cycle day (day 1 is the first day of menses)</th>${D.map(k=>`<td>${cycle(k)||''}</td>`).join('')}</tr><tr><th class="name">Bleeding</th>${D.map(k=>`<td>${get(k).m}</td>`).join('')}</tr><tr><th class="name">Bedtime that night</th>${D.map(k=>`<td class="t">${clock(get(k).b,1)}</td>`).join('')}</tr>${Q.map(([q,t])=>`<tr><th class="name">${t}</th>${D.map(k=>{const v=get(k).r[q];return`<td class="${v>3?'hi':''}">${v||''}</td>`}).join('')}</tr>`).join('')}</table><p><b>Average of the 11 symptoms by day</b>${D.some(k=>get(k).m)?" (marks underneath: bleeding days)":""}</p><svg class="plot" viewBox="0 0 960 150">${plot(m,"avg",960,150)}</svg>${D.flatMap(k=>Q.filter(([q])=>get(k).n[q]).map(([q,,s])=>`<p><b>${fmt(k,{month:'short',day:'numeric'})}, ${s}${get(k).r[q]?' ('+get(k).r[q]+')':''}:</b> ${esc(get(k).n[q])}</p>`)).join('')}<p>${name?"Name: "+esc(name)+". ":""}© 1997 Jean Endicott, Ph.D. and Wilma Harrison, M.D.</p></section>`}).join('')}
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(j?.v!==1||!j.days)throw 0;const N=clean(j.days),mine=clean(db);let a=0;for(const k in N)if(!mine[k]){mine[k]=N[k];a++}db=mine;let sn=0;for(const x of cleanS(j.supplements))if(!sups.some(y=>y.id===x.id)){sups.push(x);sn++}const ok=save()&(sn?saveS():true);draw();say(ok?`Added ${a} day${a===1?'':'s'}${sn?` and ${sn} supplement${sn===1?'':'s'}`:''}. Days already on this phone were left alone.`:'Could not save the restored days.')}catch(x){say("That file isn't an Evening Log backup.")}};
+function paper(){$('paper').innerHTML=[mshift(mon,-1),mon].map(m=>{const D=days(m);return`<section><h2>Daily Record of Severity of Problems: ${fmt(m+'-01',{month:'long',year:'numeric'})}</h2><p>1 not at all, 2 minimal, 3 mild, 4 moderate, 5 severe, 6 extreme. S spotting, M menses. Shaded: 4 or higher.</p><table><tr><th class="name">Day</th>${D.map(k=>`<th>${+k.slice(8)}</th>`).join('')}</tr><tr><th class="name">Cycle day (day 1 is the first day of menses)</th>${D.map(k=>`<td>${cycle(k)||''}</td>`).join('')}</tr><tr><th class="name">Bleeding</th>${D.map(k=>`<td>${get(k).m}</td>`).join('')}</tr><tr><th class="name">Bedtime that night</th>${D.map(k=>`<td class="t">${clock(get(k).b,1)}</td>`).join('')}</tr>${Q.map(([q,t])=>`<tr><th class="name">${t}</th>${D.map(k=>{const v=get(k).r[q];return`<td class="${v>3?'hi':''}">${v||''}</td>`}).join('')}</tr>`).join('')}</table><p><b>Average of the 11 symptoms by day</b>${D.some(k=>get(k).m)?" (marks underneath: bleeding days)":""}</p><svg class="plot" viewBox="0 0 960 150">${plot(m,"avg",960,150)}</svg>${D.flatMap(k=>Q.filter(([q])=>get(k).n[q]).map(([q,,s])=>`<p><b>${fmt(k,{month:'short',day:'numeric'})}, ${s}${get(k).r[q]?' ('+get(k).r[q]+')':''}:</b> ${esc(get(k).n[q])}</p>`)).join('')}${m===mon&&sups.length?`<p><b>Supplements:</b> ${sups.map(x=>esc(x.name)+(x.amt?', '+esc(x.amt):'')+(span(x)?' ('+span(x).replace(/^S/,'s')+')':'')).join('; ')}</p>`:''}<p>${name?"Name: "+esc(name)+". ":""}© 1997 Jean Endicott, Ph.D. and Wilma Harrison, M.D.</p></section>`}).join('')}
 $('print').onclick=()=>{paper();try{print()}catch(e){say('Printing is not available here. Use the spreadsheet instead.')}};addEventListener('beforeprint',paper);
 const roll=()=>{const n=now();if(n!==today){const was=cur===today;today=n;if(was)cur=n;open.clear();draw()}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)roll()});addEventListener('pageshow',roll);
-addEventListener('storage',e=>{if(e.key===KEY){db=load();draw()}});
+addEventListener('storage',e=>{if(e.key===KEY){db=load();draw()}if(e.key===SK){sups=loadS();if(!draft)draw()}});
 const NK='evening-log-name',tidy=s=>String(s).replace(/[^\p{L}\p{M}\s'’.-]/gu,'').trim().slice(0,24);
 let name='';const showName=()=>{const t=name?name+'’s Log':'Evening Log';document.title=t;document.querySelector('meta[name=apple-mobile-web-app-title]').content=t;$('who').textContent=t;$('who').hidden=!name};
 try{const s=localStorage.getItem(NK);name=tidy(s??decodeURIComponent(location.hash.slice(1)));if(s===null&&name)localStorage.setItem(NK,name)}catch(e){}
